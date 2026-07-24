@@ -1,0 +1,132 @@
+.app-header {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 2rem 1.5rem 1.75rem;
+  border-radius: calc(var(--hk-radius) + 4px);
+  border: 2px solid var(--hk-border);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.85), transparent 55%),
+    linear-gradient(145deg, #ffd6e8 0%, #fff0f6 45%, #ffe8f2 100%);
+  box-shadow: var(--hk-shadow);
+}
+
+.app-header__bow {
+  width: 54px;
+  height: 28px;
+  margin: 0 auto 0.85rem;
+  position: relative;
+}
+
+.app-header__bow::before,
+.app-header__bow::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  width: 24px;
+  height: 20px;
+  background: var(--hk-bow);
+  border-radius: 50% 50% 45% 45%;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.08);
+}
+
+.app-header__bow::before {
+  left: 0;
+  transform: rotate(-28deg);
+}
+
+.app-header__bow::after {
+  right: 0;
+  transform: rotate(28deg);
+}
+
+.app-header__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1.5px solid var(--hk-border);
+  color: var(--hk-bow);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.app-header__heart {
+  animation: heartbeat 1.6s ease-in-out infinite;
+}
+
+.app-header__title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: linear-gradient(120deg, var(--hk-bow), var(--hk-pink), #c77dff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.app-header__subtitle {
+  margin-top: 0.45rem;
+  font-size: clamp(0.95rem, 2.4vw, 1.1rem);
+  font-weight: 600;
+  color: var(--hk-muted);
+}
+
+.app-header__sparkles {
+  display: flex;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+
+.app-header__sparkles span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--hk-pink);
+  opacity: 0.55;
+  animation: sparkle 1.8s ease-in-out infinite;
+}
+
+.app-header__sparkles span:nth-child(2) {
+  animation-delay: 0.25s;
+  background: var(--hk-bow);
+}
+
+.app-header__sparkles span:nth-child(3) {
+  animation-delay: 0.5s;
+  background: #c77dff;
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+@keyframes sparkle {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 720px) {
+  .app-header {
+    padding: 1.5rem 1rem 1.35rem;
+  }
+}

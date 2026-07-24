@@ -1,0 +1,208 @@
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.section-card {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.92), rgba(255, 240, 247, 0.88));
+  border: 2px solid var(--hk-border);
+  border-radius: var(--hk-radius);
+  box-shadow: var(--hk-shadow);
+  padding: 1.25rem 1.4rem 1.4rem;
+  backdrop-filter: blur(6px);
+}
+
+.section-card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.section-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--hk-pink-soft), #fff);
+  color: var(--hk-bow);
+  border: 1.5px solid var(--hk-border);
+  flex-shrink: 0;
+}
+
+.section-card__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.section-card__hint {
+  margin-top: 0.15rem;
+  font-size: 0.9rem;
+  color: var(--hk-muted);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: none;
+  border-radius: 999px;
+  padding: 0.65rem 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.btn:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+.btn:not(:disabled):active {
+  transform: translateY(0);
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, var(--hk-pink), var(--hk-bow));
+  color: white;
+  box-shadow: 0 8px 18px rgba(255, 46, 99, 0.28);
+}
+
+.btn--primary:not(:disabled):hover {
+  box-shadow: 0 10px 22px rgba(255, 46, 99, 0.36);
+}
+
+.btn--secondary {
+  background: var(--hk-white);
+  color: var(--hk-pink-deep);
+  border: 2px solid var(--hk-pink-soft);
+}
+
+.btn--ghost {
+  background: var(--hk-blush);
+  color: var(--hk-ink);
+  border: 2px solid transparent;
+}
+
+.btn--danger {
+  background: linear-gradient(135deg, #ff8fab, #ff5c8a);
+  color: white;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 100%;
+}
+
+.field__label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--hk-pink-deep);
+}
+
+.field__input,
+.field__textarea {
+  width: 100%;
+  border: 2px solid var(--hk-border);
+  border-radius: var(--hk-radius-sm);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--hk-ink);
+  padding: 0.75rem 0.9rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field__input:focus,
+.field__textarea:focus {
+  border-color: var(--hk-pink);
+  box-shadow: 0 0 0 4px rgba(255, 107, 157, 0.18);
+}
+
+.field__textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  border: 1.5px solid transparent;
+}
+
+.status-pill--idle {
+  background: var(--hk-lavender);
+  color: #7a5a9a;
+}
+
+.status-pill--ok {
+  background: var(--hk-mint);
+  color: #2f8f6b;
+  border-color: #b8f0d8;
+}
+
+.status-pill--warn {
+  background: var(--hk-peach);
+  color: #b35a2e;
+  border-color: #ffd4bd;
+}
+
+.status-pill--error {
+  background: #ffe0ea;
+  color: var(--hk-bow);
+  border-color: #ffb7c9;
+}
+
+.status-pill--loading {
+  background: var(--hk-blush);
+  color: var(--hk-pink-deep);
+  border-color: var(--hk-border);
+}
+
+.placeholder-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 220px;
+  border-radius: var(--hk-radius-sm);
+  border: 2px dashed var(--hk-pink-soft);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.75), rgba(255, 228, 239, 0.55));
+  color: var(--hk-muted);
+  text-align: center;
+  padding: 1rem;
+}
+
+.placeholder-box__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--hk-pink-deep);
+}
+
+.muted {
+  color: var(--hk-muted);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 720px) {
+  #root {
+    width: min(100%, calc(100% - 1rem));
+    padding: 1rem 0 2rem;
+  }
+
+  .section-card {
+    padding: 1rem;
+  }
+}
